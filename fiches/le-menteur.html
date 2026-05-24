@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Révision : Le Menteur - Corneille</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --primary-light: #2d6a4f;
+            --primary-bg: #f4f7f5;
+            --accent: #a32424;
+            --accent-light: #fffafb;
+            --text: #2c3531;
+            --text-muted: #555555;
+            --white: #ffffff;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--primary-bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .btn-home {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+
+        .btn-home:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* BLOCS ET SECTIONS */
+        .section-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-bg);
+            padding-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* TABLEAUX */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #eef2f5;
+            font-size: 0.95rem;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #fafbfc;
+        }
+
+        /* GRILLE DE CITATIONS */
+        .citation-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0 2.5rem 0;
+        }
+
+        .citation-card {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary-light);
+            padding: 1.5rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+
+        .citation-card.phare {
+            border-left-color: var(--accent);
+            background-color: var(--accent-light);
+        }
+
+        .badge-quote {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .phare .badge-quote {
+            color: var(--accent);
+        }
+
+        .quote-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #111111;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .quote-analysis {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* METHODOLOGIE DISSERTATION */
+        .essay-topic {
+            margin-bottom: 1.5rem;
+        }
+
+        .axe-box {
+            border: 1px solid #eef2f5;
+            padding: 1.2rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            background: #fafbfc;
+        }
+
+        .axe-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #eef2f5;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 1rem; }
+            .section-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff" stroke-width="5"/>
+                    <path d="M35 75 L35 30 L45 47 L55 30 L55 75" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 68 C 52 50, 62 50, 75 32" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <span>BAC FRANÇAIS 2026</span>
+            </a>
+            <a href="../index.html" class="btn-home">← Retour Accueil</a>
+        </div>
+    </nav>
+
+    <main>
+        
+        <div class="section-card">
+            <span style="text-transform: uppercase; font-size: 0.8rem; font-weight: 700; color: var(--primary-light); letter-spacing: 1px;">Parcours : Mentir et faire croire / Le théâtre et la comédie</span>
+            <h1 style="font-size: 2.2rem; color: var(--primary); margin: 0.5rem 0 1.5rem 0;">Le Menteur</h1>
+            <h2 style="font-size: 1.3rem; color: var(--text-muted); margin-top: -1rem; font-weight: 400; font-style: italic;">Pierre Corneille — Une comédie baroque et brillante</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; background: var(--primary-bg); padding: 1.5rem; border-radius: 6px; margin-top: 1.5rem;">
+                <div><strong>L'auteur :</strong> Pierre Corneille (1606-1684), célèbre pour ses tragédies (Le Cid), montre ici sa virtuosité dans la comédie.</div>
+                <div><strong>Date de création :</strong> 1644 (Esthétique Baroque / Transition vers le Classicisme).</div>
+                <div><strong>L'intrigue :</strong> Dorante, jeune étudiant en droit arrivant à Paris, décide de s'inventer un passé de guerrier et de multiplier les mensonges pour séduire Clarice, déclenchant un quiproquo géant.</div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3 class="section-title">1. Structure dramatique et mécanique du mensonge</h3>
+            <p>La pièce est construite sur une accélération géométrique : chaque mensonge oblige Dorante à en créer un plus grand pour ne pas être démasqué.</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Acte</th>
+                            <th>Événement clé & Mensonge majeur</th>
+                            <th>Enjeu théâtral et comique</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Acte I</strong></td>
+                            <td>Dorante s'invente des exploits militaires en Allemagne pour éblouir Clarice et Lucrèce aux Tuileries.</td>
+                            <td>Exposition du génie d'improvisation du héros. Mise en place de la méprise sur les prénoms des jeunes filles.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Acte II</strong></td>
+                            <td>Pour refuser le mariage arrangé par son père Géronte, Dorante invente de toutes pièces un mariage secret forcé.</td>
+                            <td>Confrontation des générations. Le mensonge sert d'outil d'émancipation filiale, mais complique la situation.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Acte III</strong></td>
+                            <td>Dorante invente un duel fictif nocturne pour justifier une supposée blessure.</td>
+                            <td>Entrée dans le pur dynamisme de la farce et du duel verbal avec son rival Alcippe.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Acte IV</strong></td>
+                            <td>Le valet Cliton tente de ramener son maître au réel, mais Dorante s'enferre.</td>
+                            <td>Fonction du valet comme "miroir de vérité" et double lucide du spectateur.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Acte V</strong></td>
+                            <td>Les vérités éclatent. Géronte découvre la supercherie. Dorante pirouette en épousant finalement Lucrèce.</td>
+                            <td>Dénouement virtuose : le menteur n'est pas puni, il est intégré à la société par un compromis théâtral.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3 class="section-title">2. Sélection de citations par axes thématiques</h3>
+            
+            <h4 style="color: var(--primary); font-size: 1.25rem; margin: 1.5rem 0 0.5rem 0; font-weight: 700;">A. Le mensonge comme un art esthétique et poétique</h4>
+            <p>Pour Dorante, mentir n'est pas un vice moral vicieux, c'est un travail créatif, une façon de réenchanter une réalité bourgeoise trop terne.</p>
+            <div class="citation-grid">
+                <div class="citation-card phare">
+                    <span class="badge-quote">Profession de foi du Menteur</span>
+                    <span class="quote-text">« Est-il rien de plus beau qu'un esprit créateur, / Qui fait ce qu'il lui plaît d'un sujet imposteur »</span>
+                    <span class="quote-analysis">Revendication du mensonge comme équivalent de l'écriture poétique ou théâtrale (l'illusion comique).</span>
+                </div>
+                <div class="citation-card">
+                    <span class="badge-quote">La réputation par l'esprit</span>
+                    <span class="quote-text">« Paris est un grand lieu pour de jeunes esprits ; / J'en veux faire parler, et par de beaux récits »</span>
+                    <span class="quote-analysis">Le mensonge devient un instrument de marketing social pour s'imposer immédiatement dans le monde mondain.</span>
+                </div>
+            </div>
+
+            <h4 style="color: var(--primary); font-size: 1.25rem; margin: 2rem 0 0.5rem 0; font-weight: 700;">B. La confrontation morale et la faillite de l'honneur</h4>
+            <p>Face à la folie créative de Dorante se dresse la figure traditionnelle du père, garante des valeurs aristocratiques de vérité et de parole donnée.</p>
+            <div class="citation-grid">
+                <div class="citation-card phare">
+                    <span class="badge-quote">Tirade de Géronte (Le Choc)</span>
+                    <span class="quote-text">« Un homme de courage est un homme de foi, / Et l'on n'est point gentilhomme sans loi. »</span>
+                    <span class="quote-analysis">Rappel à l'ordre social et éthique. Être noble, c'est faire coïncider ses paroles et ses actes. Le mensonge détruit le lien social.</span>
+                </div>
+                <div class="citation-card">
+                    <span class="badge-quote">La sentence paternelle</span>
+                    <span class="quote-text">« Êtes-vous gentilhomme ? [...] L'êtes-vous uniquement par votre flatterie ? »</span>
+                    <span class="quote-analysis">Géronte remet en cause la noblesse de son fils, dégradée par l'exercice de la fourberie.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3 class="section-title">3. Modèle d'argumentation pour la dissertation</h3>
+            <p><strong>Problématique type :</strong> La pièce de Corneille condamne-t-elle le mensonge ou en fait-elle l'éloge ?</p>
+            
+            <div class="essay-topic">
+                <div class="axe-box">
+                    <div class="axe-title">Axe I. Une comédie de mœurs divertissante qui blâme moralement l'imposture</div>
+                    <p>La pièce montre les dangers du mensonge : perte de contrôle, colère du père, ridicule face aux femmes et menace d'exclusion sociale. Le menteur est pris au piège de ses propres filets.</p>
+                </div>
+                
+                <div class="axe-box">
+                    <div class="axe-title">Axe II. Une célébration de la liberté et de l'imagination face aux carcans</div>
+                    <p>Dorante est un héros fascinant, doté d'une verve d'improvisation géniale. Le mensonge devient une arme de jeunesse pour refuser les mariages imposés et subvertir l'autorité étouffante des pères.</p>
+                </div>
+                
+                <div class="axe-box">
+                    <div class="axe-title">Axe III. Une mise en abyme métaphorique du théâtre lui-même</div>
+                    <p>Le mensonge est le jumeau de l'illusion théâtrale. En applaudissant Dorante, le spectateur applaudit le dramaturge (Corneille) capable de faire croire à une fiction. Le dénouement joyeux pardonne au créateur d'illusions.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3 class="section-title">4. Les outils d'analyse stylistique et dramatique</h3>
+            <ul style="padding-left: 1.2rem; margin: 0;">
+                <li style="margin-bottom: 1.2rem;">
+                    <strong>La stichomythie et le rythme haletant :</strong> 
+                    L'enchaînement de répliques ultra-courtes de vers à vers entre Dorante et son valet Cliton matérialise l'urgence et le risque constant d'être démasqué.
+                </li>
+                <li style="margin-bottom: 1.2rem;">
+                    <strong>L'hyperbole et le registre héroï-comique :</strong> 
+                    Quand Dorante raconte ses guerres imaginaires, il utilise le lexique de l'épopée tragique (« carnage », « mille morts », « foudre ») appliqué à du vide, créant un décalage comique immédiat pour le spectateur.
+                </li>
+                <li style="margin-bottom: 1.2rem;">
+                    <strong>La double énonciation :</strong> 
+                    Procédé central où les mensonges de Dorante ont un double sens : ils trompent le personnage sur scène (Clarice) mais ravissent le public complice qui connaît toute la vérité.
+                </li>
+            </ul>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 — Portail de Révision Critique Académique</p>
+        <p>Lycée Henri IV, Béziers • Espace de travail de la 1G4</p>
+    </footer>
+
+</body>
+</html>

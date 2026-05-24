@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Révision : Entretiens sur la pluralité des mondes - Fontenelle</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --primary-light: #2d6a4f;
+            --primary-bg: #f4f7f5;
+            --accent: #a32424;
+            --accent-light: #fffafb;
+            --text: #2c3531;
+            --text-muted: #555555;
+            --white: #ffffff;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--primary-bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .btn-home {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+
+        .btn-home:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* BLOCS ET SECTIONS */
+        .section-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-bg);
+            padding-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* TABLEAUX UNIVERSITAIRES */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #eef2f5;
+            font-size: 0.95rem;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #fafbfc;
+        }
+
+        /* GRILLE DE CITATIONS */
+        .citation-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0 2.5rem 0;
+        }
+
+        .citation-card {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary-light);
+            padding: 1.5rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+
+        .citation-card.phare {
+            border-left-color: var(--accent);
+            background-color: var(--accent-light);
+        }
+
+        .badge-quote {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .phare .badge-quote {
+            color: var(--accent);
+        }
+
+        .quote-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #111111;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .quote-analysis {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* METHODOLOGIE DISSERTATION */
+        .essay-topic {
+            margin-bottom: 1.5rem;
+        }
+
+        .axe-box {
+            border: 1px solid #eef2f5;
+            padding: 1.2rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            background: #fafbfc;
+        }
+
+        .axe-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #eef2f5;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 1rem; }
+            .section-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff" stroke-width="5"/>
+                    <path d="M35 75 L35 30 L45 47 L55 30 L55 75" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 68 C 52 50, 62 50, 75 32" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <span>BAC FRANÇAIS 2026</span>
+            </a>
+            <a href="../index.html" class="btn-home">← Retour Accueil</a>
+        </div>
+    </nav>
+
+    <main>
+        
+        <div class="section-card">
+            <span style="text-transform: uppercase; font-size: 0.8rem; font-weight: 700; color: var(--primary-light); letter-spacing: 1px;">Parcours : La science et la poésie (Littérature d'idées)</span>
+            <h1 style="font-size: 2.2rem; color: var(--primary); margin: 0.5rem 0 1.5rem 0;">Entretiens sur la pluralité des mondes</h1>
+            <h2 style="font-size: 1.3rem; color: var(--text-muted); margin-top: -1rem; font-weight: 400; font-style: italic;">Fontenelle — Le classicisme au service des sciences</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; background: var(--primary-bg); padding: 1.5rem; border-radius: 6px; margin-top: 1.5rem;">
+                <div><strong>L'auteur :</strong> Fontenelle (1657-1757), neveu de Corneille, philosophe et secrétaire perpétuel de l'Académie des Sciences.</div>
+                <div><strong>Date de publication :</strong> 1686 (Fin du XVIIe siècle).</div>
+                <div><strong>Forme littéraire :</strong> Dialogue d'idées galant et philosophique. Un philosophe instruit une Marquise durant 6 soirées.</div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3 class="section-title">1. Architecture et progression des Entretiens</h3>
+            <p>La progression de l'œuvre suit un ordre cosmologique strict, partant du plus proche (la Terre) pour s'ouvrir vers le vertige de l'infini.</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Soirée</th>
+                            <th>Théorie Scientifique Développée</th>
+                            <th>Enjeux Philosophiques & Stratégie Pédagogique</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Premier Soir</strong></td>
+                            <td>La Terre est une planète qui tourne autour du Soleil.</td>
+                            <td>Réfutation définitive du géocentrisme. Introduction douce du système de Copernic à la Marquise.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Second Soir</strong></td>
+                            <td>La Lune est une terre habitée (les Sélénites).</td>
+                            <td>Utilisation de l'analogie géographique. Premier exercice de décentrement de la pensée.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Troisième Soir</strong></td>
+                            <td>Les autres planètes du système solaire sont également habitées.</td>
+                            <td>Spéculations philosophiques sur le climat de Mercure ou de Saturne pour interroger la relativité de nos conditions de vie.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quatrième Soir</strong></td>
+                            <td>Le Soleil est une étoile fixe, et chaque étoile est un soleil.</td>
+                            <td>Élargissement radical du cadre céleste. Perte des repères anthropocentriques traditionnels.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cinquième Soir</strong></td>
+                            <td>L'univers est infini et composé de mondes innombrables.</td>
+                            <td>Introduction de la théorie des tourbillons de Descartes. Gestion poétique du vertige de l'infini.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sixième Soir</strong></td>
+                            <td>Synthèse philosophique et nouvelles découvertes.</td>
+                            <td>Triomphe de l'esprit critique. La petitesse physique de l'homme est compensée par la grandeur de son intelligence.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3 class="section-title">2. Sélection de citations critiques par thèmes</h3>
+            
+            <h4 style="color: var(--primary); font-size: 1.25rem; margin: 1.5rem 0 0.5rem 0; font-weight: 700;">A. La vulgarisation par l'analogie et le divertissement</h4>
+            <p>Fontenelle refuse le jargon universitaire. Pour rendre la science accessible aux mondains, il utilise le registre théâtral et le plaisir romanesque.</p>
+            <div class="citation-grid">
+                <div class="citation-card phare">
+                    <span class="badge-quote">Métaphore Fondatrice</span>
+                    <span class="quote-text">« La nature est un grand spectacle qui ressemble à celui de l'opéra. »</span>
+                    <span class="quote-analysis">L'univers est comparé à une machine de théâtre. Le rôle du savant est d'aller dans les coulisses pour comprendre les cordes et les contrepoids cachés.</span>
+                </div>
+                <div class="citation-card">
+                    <span class="badge-quote">Pacte de lecture</span>
+                    <span class="quote-text">« Je ne vous demande pour la physique, que la même liberté d'esprit que vous avez pour un roman. »</span>
+                    <span class="quote-analysis">Désacralisation du savoir scientifique. L'astronomie devient un plaisir de l'esprit, dépouillée de son austérité dogmatique.</span>
+                </div>
+            </div>
+
+            <h4 style="color: var(--primary); font-size: 1.25rem; margin: 2rem 0 0.5rem 0; font-weight: 700;">B. La critique de l'anthropocentrisme et de l'ignorance</h4>
+            <p>L'œuvre mène un combat philosophique majeur contre l'orgueil humain qui consiste à se croire au centre de la création.</p>
+            <div class="citation-grid">
+                <div class="citation-card phare">
+                    <span class="badge-quote">Critique Philosophique</span>
+                    <span class="quote-text">« Nous voulons que tout le monde soit fait comme nous. »</span>
+                    <span class="quote-analysis">Dénonciation du nombrilisme de l'espèce humaine. L'homme projette bêtement ses limites physiques sur la création infinie.</span>
+                </div>
+                <div class="citation-card">
+                    <span class="badge-quote">Le Vertige de la Marquise</span>
+                    <span class="quote-text">« Voilà l'univers si grand, que je m'y perds, je ne sais plus où je suis, je ne suis plus rien. »</span>
+                    <span class="quote-analysis">Traduit le choc psychologique face à l'immensité cosmique. Fontenelle va guérir ce sentiment par l'exercice constructif de la curiosité.</span>
+                </div>
+            </div>
+
+            <h4 style="color: var(--primary); font-size: 1.25rem; margin: 2rem 0 0.5rem 0; font-weight: 700;">C. L'alliance féconde de l'esprit et de l'imagination</h4>
+            <p>Pour Fontenelle, l'imagination n'est pas l'ennemie du vrai, elle est l'outil premier qui permet de concevoir ce que les yeux ne peuvent encore voir.</p>
+            <div class="citation-grid">
+                <div class="citation-card phare">
+                    <span class="badge-quote">Éloge de la méthode</span>
+                    <span class="quote-text">« L'imagination a devancé les yeux. »</span>
+                    <span class="quote-analysis">Le savant doit formuler des hypothèses poétiques et des modèles mathématiques avant de pouvoir observer techniquement les astres.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3 class="section-title">3. Structure d'argumentation (Plan de dissertation de référence)</h3>
+            <p><strong>Problématique clé :</strong> En quoi la forme poétique et plaisante des Entretiens sert-elle l'ambition scientifique et rationnelle de Fontenelle ?</p>
+            
+            <div class="essay-topic">
+                <div class="axe-box">
+                    <div class="axe-title">Axe I. Une œuvre d'agrément mondain et de séduction galante</div>
+                    <p>Le cadre nocturne du parc, le badinage avec la Marquise et l'effacement de la rigueur mathématique apparente inscrivent le texte dans l'esthétique de "l'honnête homme" du XVIIe siècle.</p>
+                </div>
+                
+                <div class="axe-box">
+                    <div class="axe-title">Axe II. Une transmission rigoureuse des révolutions astronomiques de l'époque</div>
+                    <p>Derrière le charme du dialogue se cache un travail précis de vulgarisation : enseignement méthodique de l'héliocentrisme copernicien, destruction de la physique d'Aristote et défense de la physique cartésienne.</p>
+                </div>
+                
+                <div class="axe-box">
+                    <div class="axe-title">Axe III. La poésie des images comme condition indispensable de la pédagogie critique</div>
+                    <p>La métaphore de l'opéra ou les fables imaginaires ne sont pas de simples ornements décoratifs. Elles permettent de rendre palpable l'infiniment grand, de provoquer un décentrement moral et de libérer l'esprit critique du lecteur face aux préjugés dogmatiques.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3 class="section-title">4. Les outils d'analyse stylistique et rhétorique</h3>
+            <p>Pour l'explication linéaire ou l'écrit, voici les procédés stylistiques majeurs utilisés par Fontenelle pour lier science et poésie :</p>
+            <ul style="padding-left: 1.2rem; margin: 0;">
+                <li style="margin-bottom: 1.2rem;">
+                    <strong>Le recours systématique à l'analogie et à la comparaison :</strong> 
+                    L'utilisation d'éléments familiers (le théâtre de l'opéra, les blondes et les brunes, les oiseaux) sert de passerelle cognitive. Cela traduit l'inconnu par le connu pour désacraliser l'astronomie.
+                </li>
+                <li style="margin-bottom: 1.2rem;">
+                    <strong>La théâtralisation du texte (Le genre du dialogue) :</strong> 
+                    L'utilisation des stichomythies (répliques rapides), des incises et du rythme de la conversation de cour évite l'ennui du traité scientifique traditionnel. Le savoir se construit en direct par l'échange dynamique.
+                </li>
+                <li style="margin-bottom: 1.2rem;">
+                    <strong>L'ironie et l'arme du ridicule :</strong> 
+                    Fontenelle manie l'ironie mordante pour disqualifier les anciennes croyances géocentriques et l'orgueil démesuré des théologiens traditionnels (l'homme qui se croit l'unique but de l'univers).
+                </li>
+                <li style="margin-bottom: 1.2rem;">
+                    <strong>Le lexique de l'émerveillement et du plaisir spirituel :</strong> 
+                    Emploi massif de termes liés au spectacle, à la vue, à la clarté et à la joie spirituelle (« charmant », « brillant », « perdre la vue »). La rigueur scientifique n'est pas austère, elle engendre une fête pour l'esprit.
+                </li>
+            </ul>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 — Portail de Révision Critique Académique</p>
+        <p>Lycée Henri IV, Béziers • Espace de travail de la 1G4</p>
+    </footer>
+
+</body>
+</html>

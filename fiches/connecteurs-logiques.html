@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexique des Connecteurs Logiques - Dissertation</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --primary-light: #2d6a4f;
+            --primary-bg: #f4f7f5;
+            --accent: #a32424;
+            --text: #2c3531;
+            --text-muted: #555555;
+            --white: #ffffff;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--primary-bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .btn-home {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+
+        .btn-home:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-bg);
+            padding-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .badge-banned {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .badge-allowed {
+            background-color: var(--primary-light);
+            color: var(--white);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eef2f5;
+        }
+
+        th {
+            background-color: #fafbfc;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background-color: #fdfdfd;
+        }
+
+        .example-box {
+            background-color: #fafbfc;
+            border-left: 4px solid var(--primary-light);
+            padding: 1.5rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin: 1.5rem 0;
+        }
+
+        .example-bad {
+            color: #c0392b;
+            margin-bottom: 0.8rem;
+        }
+
+        .example-good {
+            color: #27ae60;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #eef2f5;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 1rem; }
+            .section-card { padding: 1.5rem; }
+            table, thead, tbody, th, td, tr { display: block; }
+            th { position: absolute; top: -9999px; left: -9999px; }
+            tr { border: 1px solid #ccc; margin-bottom: 10px; }
+            td { border: none; border-bottom: 1px solid #eee; position: relative; padding-left: 50%; }
+            td:before { position: absolute; top: 6px; left: 6px; width: 45%; padding-right: 10px; white-space: nowrap; font-weight: bold; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff" stroke-width="5"/>
+                    <path d="M35 75 L35 30 L45 47 L55 30 L55 75" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 68 C 52 50, 62 50, 75 32" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <span>BAC FRANÇAIS 2026</span>
+            </a>
+            <a href="../index.html" class="btn-home">← Retour Accueil</a>
+        </div>
+    </nav>
+
+    <main>
+        
+        <div class="section-card">
+            <span style="text-transform: uppercase; font-size: 0.8rem; font-weight: 700; color: var(--accent); letter-spacing: 1px;">Vocabulaire &amp; Style Académique</span>
+            <h1 style="font-size: 2.2rem; color: var(--primary); margin: 0.5rem 0 1.5rem 0;">Lexique des Connecteurs Logiques Évolués</h1>
+            <p style="font-size: 1.1rem; color: var(--text-muted);">Pour élever instantanément le niveau de ton argumentation et éviter les répétitions scolaires le jour de la dissertation.</p>
+        </div>
+
+        <!-- REPLACER PARCE QUE -->
+        <div class="section-card">
+            <h3 class="section-title">1. Exprimer la Cause — Bannir <span class="badge-banned">parce que</span></h3>
+            <p>Utilise ces expressions principalement lors de l'étape de l'<strong>Explication</strong> dans ton protocole d'argumentation pour clarifier les intentions de l'auteur :</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Connecteur de remplacement</th>
+                        <th>Exemple d'intégration dans la copie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>En effet</strong></td>
+                        <td><i>« Musset refuse le carcan des règles classiques. <strong>En effet</strong>, sa pièce mêle constamment le registre comique au drame absolu. »</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dans la mesure où</strong></td>
+                        <td><i>« L'écriture d'Hélène Dorion prend une dimension universelle <strong>dans la mesure où</strong> elle calque les tourments de l'âme sur les cycles naturels. »</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Du fait de / En raison de</strong></td>
+                        <td><i>« Les personnages s'enferment dans le quiproquo <strong>en raison de</strong> leur incapacité constitutionnelle à formuler un aveu sincère. »</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Puisque</strong></td>
+                        <td><i>« Le mensonge de Dorante devient rapidement le moteur exclusif de l'action, <strong>puisque</strong> chaque tirade engendre une nouvelle mystification. »</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Comme en témoigne</strong></td>
+                        <td><i>« Colette sanctuarise le monde de l'enfance, <strong>comme en témoigne</strong> la célébration quasi-religieuse de la figure maternelle de Sido. »</i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- REPLACER DONC / ALORS -->
+        <div class="section-card">
+            <h3 class="section-title">2. Exprimer la Conséquence — Bannir <span class="badge-banned">donc</span> / <span class="badge-banned">alors</span></h3>
+            <p>Idéal pour l'étape de la <strong>Mini-conclusion</strong> d'un paragraphe afin de prouver la rigueur logique de ta démonstration :</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Connecteur de remplacement</th>
+                        <th>Exemple d'intégration dans la copie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Par conséquent</strong></td>
+                        <td><i>« L'orgueil des amants pousse Camille à feindre l'indifférence ; <strong>par conséquent</strong>, le jeu de séduction dérape vers la tragédie. »</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dès lors</strong></td>
+                        <td><i>« Fontenelle vulgarise la science à travers une mise en scène galante. <strong>Dès lors</strong>, l'astronomie perd son austérité académique. »</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ainsi</strong></td>
+                        <td><i>« <strong>Ainsi</strong>, Corneille utilise le comique de situation pour corriger les mœurs de ses contemporains par le rire. »</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>C'est pourquoi</strong></td>
+                        <td><i>« Le texte poétique se libère de la versification traditionnelle. <strong>C'est pourquoi</strong> Dorion privilégie le rythme organique du vers libre. »</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Il en résulte que</strong></td>
+                        <td><i>« Le dialogue amoureux est parasité par la théâtralité sociale. <strong>Il en résulte que</strong> la vérité des sentiments est sans cesse différée. »</i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- MARQUEURS DE TRANSITION ET ARTICULATION -->
+        <div class="section-card">
+            <h3 class="section-title">3. Introduire et Structurer ses Sous-parties (<span class="badge-allowed">L'Affirmation</span>)</h3>
+            <p>Utilise ces structures rigoureuses au début de chaque paragraphe argumentatif après ton alinéa réglementaire :</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                <div style="background: #fafbfc; padding: 1.2rem; border-radius: 6px; border: 1px solid #eef2f5;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: var(--primary);">Pour initier le Grand I</h4>
+                    <ul style="padding-left: 1.2rem; margin: 0; font-size: 0.9rem;">
+                        <li><i>« Il convient en premier lieu d'observer que... »</i></li>
+                        <li><i>« En premier lieu, force est de constater que... »</i></li>
+                        <li><i>« On remarquera d'emblée que... »</i></li>
+                    </ul>
+                </div>
+                <div style="background: #fafbfc; padding: 1.2rem; border-radius: 6px; border: 1px solid #eef2f5;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: var(--primary-light);">Pour ajouter un argument</h4>
+                    <ul style="padding-left: 1.2rem; margin: 0; font-size: 0.9rem;">
+                        <li><i>« De surcroît, l'œuvre met en évidence... »</i></li>
+                        <li><i>« En outre, il importe de souligner que... »</i></li>
+                        <li><i>« Par ailleurs, cette dynamique se confirme lorsque... »</i></li>
+                    </ul>
+                </div>
+                <div style="background: #fafbfc; padding: 1.2rem; border-radius: 6px; border: 1px solid #eef2f5;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: var(--accent);">Pour introduire le Grand II</h4>
+                    <ul style="padding-left: 1.2rem; margin: 0; font-size: 0.9rem;">
+                        <li><i>« Néanmoins, cette analyse se heurte à... »</i></li>
+                        <li><i>« Toutefois, force est de nuancer ce propos en observant... »</i></li>
+                        <li><i>« Cependant, l'œuvre révèle une toute autre perspective... »</i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- APPLICATION CONCRÈTE -->
+        <div class="section-card">
+            <h3 class="section-title">4. Application Pratique : Avant / Après</h3>
+            <p>Compare la différence d'impact visuel et intellectuel sur un correcteur pour un raisonnement strictement identique :</p>
+            
+            <div class="example-box">
+                <div class="example-bad">
+                    ❌ <strong>Style scolaire (À éviter) :</strong><br>
+                    « Dorante ment <u>parce qu'</u>il veut séduire Clarice, <u>donc</u> il invente une fausse guerre à son retour, <u>alors</u> le spectateur rigole bien de sa mythomanie. »
+                </div>
+                <div class="example-good">
+                    "Style dissertation (Recommandé) :"<br>
+                    « Dorante recourt à la fabulation <strong>dans la mesure où</strong> sa priorité absolue est de conquérir Clarice. <strong>En effet</strong>, il orchestre le récit fictif d'une bataille pour impressionner son auditoire. <strong>Ainsi</strong>, Corneille suscite le rire du spectateur par ce décalage héroï-comique, transformant le vice en ressort théâtral majeur. »
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 — Portail de Révision Critique Académique</p>
+        <p>Lycée Henri IV, Béziers • Espace de travail de la 1G4</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail Bac de Français - Henri IV</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --primary-light: #2d6a4f;
+            --primary-bg: #f4f7f5;
+            --accent-red: #a32424;
+            --accent-red-hover: #851d1d;
+            --text: #2c3531;
+            --text-muted: #555555;
+            --white: #ffffff;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--primary-bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* BARRE DE NAVIGATION */
+        nav {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* EN-TÊTE DU PORTAIL */
+        .hub-header {
+            text-align: center;
+            margin: 3rem auto 2rem auto;
+            max-width: 800px;
+        }
+
+        .hub-header h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .hub-header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ZONE DES BOUTONS MÉTHODOLOGIQUES */
+        .nav-tools {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .btn-methodo {
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-methodo.red {
+            background-color: var(--accent-red);
+            box-shadow: 0 4px 10px rgba(163, 36, 36, 0.15);
+        }
+
+        .btn-methodo.red:hover {
+            background-color: var(--accent-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(163, 36, 36, 0.25);
+        }
+
+        .btn-methodo.green {
+            background-color: var(--primary-light);
+            box-shadow: 0 4px 10px rgba(45, 106, 79, 0.15);
+        }
+
+        .btn-methodo.green:hover {
+            background-color: #224f3b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(45, 106, 79, 0.25);
+        }
+
+        /* GRILLE DES CARTES D'ŒUVRES */
+        .grid-works {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card-work {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            min-height: 200px;
+            border-top: 4px solid var(--primary-light);
+        }
+
+        .card-work h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .author {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .status-badge.available {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .card-work:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #eef2f5;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 1rem; }
+            .hub-header h1 { font-size: 2rem; }
+            .nav-tools { flex-direction: column; align-items: stretch; padding: 0 1rem; }
+            .btn-methodo { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff" stroke-width="5"/>
+                    <path d="M35 75 L35 30 L45 47 L55 30 L55 75" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 68 C 52 50, 62 50, 75 32" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <span>BAC FRANÇAIS 2026</span>
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hub-header">
+            <h1>Espace Numérique de Révision</h1>
+            <p>Classe de 1G4 • Lycée Henri IV, Béziers</p>
+        </div>
+
+        <div class="nav-tools">
+            <a href="fiches/methodo-dissertation.html" class="btn-methodo red">
+                <span>📝</span> Méthodologie Dissertation complète
+            </a>
+            <a href="fiches/connecteurs-logiques.html" class="btn-methodo green">
+                <span>✨</span> Lexique des Connecteurs Logiques
+            </a>
+        </div>
+
+        <div class="grid-works">
+            <a href="fiches/mes-forets.html" class="card-work">
+                <div>
+                    <h3>Mes forêts</h3>
+                    <div class="author">Hélène Dorion (2021)</div>
+                </div>
+                <div>
+                    <span class="status-badge available">Fiche disponible</span>
+                </div>
+            </a>
+
+            <a href="fiches/pluralite-mondes.html" class="card-work">
+                <div>
+                    <h3>Entretien sur la pluralité des mondes</h3>
+                    <div class="author">Fontenelle (1686)</div>
+                </div>
+                <div>
+                    <span class="status-badge available">Fiche disponible</span>
+                </div>
+            </a>
+
+            <a href="fiches/le-menteur.html" class="card-work">
+                <div>
+                    <h3>Le Menteur</h3>
+                    <div class="author">Corneille (1644)</div>
+                </div>
+                <div>
+                    <span class="status-badge available">Fiche disponible</span>
+                </div>
+            </a>
+
+            <a href="fiches/colette.html" class="card-work">
+                <div>
+                    <h3>Sido / Les Vrilles de la vigne</h3>
+                    <div class="author">Colette (1930 / 1908)</div>
+                </div>
+                <div>
+                    <span class="status-badge available">Fiche disponible</span>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 — Portail de Révision Critique Académique</p>
+        <p>Lycée Henri IV, Béziers • Espace de travail de la 1G4</p>
+    </footer>
+
+</body>
+</html>
